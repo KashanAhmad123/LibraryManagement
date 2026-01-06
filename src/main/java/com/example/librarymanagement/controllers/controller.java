@@ -1,10 +1,10 @@
-package com.example.LibraryManagement.controllers;
+package com.example.librarymanagement.controllers;
 
-import com.example.LibraryManagement.Model.*;
+import com.example.librarymanagement.Model.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.example.LibraryManagement.service.LibService;
+import com.example.librarymanagement.service.LibService;
 
 import java.util.List;
 

@@ -1,9 +1,9 @@
-package com.example.LibraryManagement.service;
+package com.example.librarymanagement.service;
 
-import com.example.LibraryManagement.Repositories.BookRecordRepo;
-import com.example.LibraryManagement.Repositories.BookRepo;
-import com.example.LibraryManagement.Repositories.UserRepository;
-import com.example.LibraryManagement.Model.*;
+import com.example.librarymanagement.Repositories.BookRecordRepo;
+import com.example.librarymanagement.Repositories.BookRepo;
+import com.example.librarymanagement.Repositories.UserRepository;
+import com.example.librarymanagement.Model.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.security.core.context.SecurityContextHolder;

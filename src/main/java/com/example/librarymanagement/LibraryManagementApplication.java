@@ -1,4 +1,4 @@
-package com.example.LibraryManagement;
+package com.example.librarymanagement;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

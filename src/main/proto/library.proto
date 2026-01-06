@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package com.example.librarymanagement.grpc;
+
+option java_multiple_files = true;
+option java_package = "com.example.librarymanagement.grpc";
+option java_outer_classname = "LibraryServiceProto";
+service LibraryService {
+  rpc AddBook (AddBookRequest) returns (BookResponse);
+  rpc GetBook (GetBookRequest) returns (BookResponse);
+  rpc ListAvailableBooks (Empty) returns (BookListResponse);
+  rpc BorrowBook (BorrowBookRequest) returns (BookRecordResponse);
+  rpc ListBorrowedBooks (Empty) returns (BookRecordListResponse);
+  rpc ReturnBook (ReturnBookRequest) returns (ReturnBookResponse);
+  rpc Signup (SignupRequest) returns (UserResponse);
+}
+
+message Empty {}
+
+message BookResponse {
+  int64 id = 1;
+  string title = 2;
+  string author = 3;
+  bool available = 4;
+  string expiryType = 5;
+  int32 borrowDurationHours = 6;
+}
+
+message GetBookRequest {
+  int64 id = 1;
+}
+
+message AddBookRequest {
+  string title = 1;
+  string author = 2;
+  string expiryType = 3;
+  int32 borrowDurationHours = 4;
+}
+
+message BookListResponse {
+  repeated BookResponse books = 1;
+}
+
+message BookRecordResponse {
+  int64 id = 1;
+  int64 userId = 2;
+  int64 bookId = 3;
+  string title = 4;
+  string author = 5;
+  string borrowTime = 6;
+  string expiryTime = 7;
+  string returnTime = 8;
+}
+
+message BorrowBookRequest {
+  int64 bookId = 1;
+}
+
+message BookRecordListResponse {
+  repeated BookRecordResponse records = 1;
+}
+
+message ReturnBookRequest {
+  int64 recordId = 1;
+}
+
+message ReturnBookResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message UserResponse {
+  int64 id = 1;
+  string username = 2;
+  string role = 3;
+}
+
+message SignupRequest {
+  string username = 1;
+  string password = 2;
+  string role = 3;
+}

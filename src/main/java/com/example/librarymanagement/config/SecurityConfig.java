@@ -1,8 +1,8 @@
-package com.example.LibraryManagement.config;
+package com.example.librarymanagement.config;
 
-import com.example.LibraryManagement.Model.Role;
-import com.example.LibraryManagement.Model.User;
-import com.example.LibraryManagement.Repositories.UserRepository;
+import com.example.librarymanagement.Model.Role;
+import com.example.librarymanagement.Model.User;
+import com.example.librarymanagement.Repositories.UserRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;

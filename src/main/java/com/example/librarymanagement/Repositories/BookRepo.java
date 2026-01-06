@@ -1,6 +1,6 @@
-package com.example.LibraryManagement.Repositories;
+package com.example.librarymanagement.Repositories;
 
-import com.example.LibraryManagement.Model.Book;
+import com.example.librarymanagement.Model.Book;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

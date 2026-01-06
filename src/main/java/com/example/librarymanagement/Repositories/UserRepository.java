@@ -1,6 +1,6 @@
-package com.example.LibraryManagement.Repositories;
+package com.example.librarymanagement.Repositories;
 
-import com.example.LibraryManagement.Model.User;
+import com.example.librarymanagement.Model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRepository extends JpaRepository<User, Long> {
