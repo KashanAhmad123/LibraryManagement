@@ -6,6 +6,7 @@ import lombok.*;
 
 @Data
 @Entity
+@Table(name = "app_user")
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder

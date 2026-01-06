@@ -1,0 +1,31 @@
+version: '3.8'  # Docker Compose version
+
+services:
+  app:  # Your Spring Boot app service
+    build: .  # Builds from your Dockerfile
+    container_name: library-app
+    ports:
+      - "8080:8080"  # Maps container port 8080 to your Mac's 8080
+    depends_on:  # Starts after monitoring tools
+      - prometheus
+      - grafana
+
+  prometheus:  # Metrics collector
+    image: prom/prometheus:latest  # Official Prometheus image
+    container_name: prometheus
+    ports:
+      - "9090:9090"  # Access Prometheus UI
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml  # Mounts your config
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'  # Uses your config
+
+  grafana:  # Dashboard for visualizing metrics
+    image: grafana/grafana:latest  # Official Grafana image
+    container_name: grafana
+    ports:
+      - "3000:3000"  # Access Grafana UI
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin  # Default password (change later)
+    depends_on:
+      - prometheus  # Starts after Prometheus

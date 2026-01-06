@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 15s  # How often to check metrics
+
+scrape_configs:
+  - job_name: 'library-app'  # Name for your app in Prometheus
+    metrics_path: '/actuator/prometheus'  # Your app's metrics endpoint
+    static_configs:
+      - targets: ['app:8080']  # Points to your app service in Docker network
