@@ -4,6 +4,7 @@ import com.example.librarymanagement.Repositories.BookRecordRepo;
 import com.example.librarymanagement.Repositories.BookRepo;
 import com.example.librarymanagement.Repositories.UserRepository;
 import com.example.librarymanagement.Model.*;
+import com.example.librarymanagement.exceptions.BookNotExist;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -79,7 +80,7 @@ public class LibService {
     }
 
     // Return book
-    public void returnBook(Long recordId) {
+    public void returnBook(Long recordId){
         User user = getCurrentUser();
         BookRecord record = borrowRecordRepository.findById(recordId).orElseThrow();
         if (!record.getUser().equals(user) || record.getReturnTime() != null) {
@@ -119,5 +120,14 @@ public class LibService {
     public List<Book> listAvailableBooks() {
         checkExpiries(); // Ensure up-to-date
         return bookRepository.findByAvailableTrue();
+    }
+
+    public void removeBook(Long bookID) throws BookNotExist {
+        if(bookRepository.existsById(bookID)){
+            bookRepository.existsById(bookID);
+        }
+        else {
+            throw new BookNotExist("Library books are already updated ");
+        }
     }
 }

@@ -1,6 +1,7 @@
 package com.example.librarymanagement.controllers;
 
 import com.example.librarymanagement.Model.*;
+import com.example.librarymanagement.exceptions.BookNotExist;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -55,5 +56,10 @@ public class controller {
     public ResponseEntity<String> returnBook(@PathVariable Long recordId) {
         libService.returnBook(recordId);
         return ResponseEntity.ok("Book returned");
+    }
+
+    @DeleteMapping("/user/delete/{OutdatedBookIDFromLibrary}")
+    public ResponseEntity<Long> removeBook(@PathVariable Long bookID) throws BookNotExist {
+        return ResponseEntity.ok(bookID);
     }
 }
